@@ -92,6 +92,7 @@ export function Rail() {
         name: item.name,
         designation: item.description[lang],
         image: item.icon,
+        monochrome: item.monochrome,
         href: item.url,
       })),
     [lang],

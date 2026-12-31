@@ -15,6 +15,7 @@ export interface AnimatedTooltipItem {
   id: string;
   image: string;
   name: string;
+  monochrome: boolean;
 }
 
 /**
@@ -109,7 +110,15 @@ export function AnimatedTooltip({ items, className }: { items: AnimatedTooltipIt
               rel="noopener noreferrer"
               target="_blank"
             >
-              <Image alt="" className="size-4 object-contain" height={16} src={item.image} width={16} />
+              {item.monochrome ? (
+                <span
+                  aria-hidden="true"
+                  className="size-4 bg-current text-foreground [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
+                  style={{ maskImage: `url("${item.image}")` }}
+                />
+              ) : (
+                <Image alt="" className="size-4 object-contain" height={16} src={item.image} width={16} />
+              )}
               <span className="sr-only">{item.name}</span>
             </a>
           </li>

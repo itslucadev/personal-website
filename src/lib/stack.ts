@@ -5,12 +5,15 @@ export interface StackItem {
   description: Localized;
   icon: string;
   name: string;
+  /** Render single-color marks in the surrounding text color, including browser dark mode. */
+  monochrome: boolean;
   url: string;
 }
 
 export const stack: StackItem[] = [
   {
     name: 'TypeScript',
+    monochrome: false,
     description: {
       en: 'Typed JavaScript. Every app and backend here is written in it.',
       de: 'JavaScript mit Typen. Jede App und jedes Backend hier ist darin geschrieben.',
@@ -20,6 +23,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'JavaScript',
+    monochrome: false,
     description: {
       en: 'The language under everything on the web and in React Native.',
       de: 'Die Sprache unter allem im Web und in React Native.',
@@ -29,6 +33,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'React',
+    monochrome: false,
     description: {
       en: 'UI library for the web. The mental model behind all the frontends.',
       de: 'UI-Bibliothek für das Web. Das Denkmodell hinter allen Frontends.',
@@ -38,6 +43,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'React Native',
+    monochrome: false,
     description: {
       en: 'Native iOS and Android apps from one React codebase.',
       de: 'Native iOS- und Android-Apps aus einer React-Codebasis.',
@@ -47,6 +53,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Next.js',
+    monochrome: false,
     description: {
       en: 'React framework for websites and web apps. This site runs on it.',
       de: 'React-Framework für Websites und Web-Apps. Diese Seite läuft darauf.',
@@ -56,6 +63,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Expo',
+    monochrome: true,
     description: {
       en: 'Toolchain, builds and updates for React Native apps.',
       de: 'Toolchain, Builds und Updates für React-Native-Apps.',
@@ -65,6 +73,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Tailwind CSS',
+    monochrome: false,
     description: {
       en: 'Utility-first CSS. Layout and spacing without leaving the markup.',
       de: 'Utility-first CSS. Layout und Abstände, ohne das Markup zu verlassen.',
@@ -74,6 +83,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'shadcn/ui',
+    monochrome: true,
     description: {
       en: 'Copy-in React components on Radix and Tailwind.',
       de: 'React-Komponenten zum Reinkopieren, auf Radix und Tailwind.',
@@ -83,6 +93,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'TanStack',
+    monochrome: true,
     description: {
       en: 'Query, Table and Form: data fetching and state that stays correct.',
       de: 'Query, Table und Form: Datenabruf und State, der korrekt bleibt.',
@@ -92,6 +103,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Zustand',
+    monochrome: true,
     description: {
       en: 'Small client-side state store for React and React Native.',
       de: 'Kleiner clientseitiger State-Store für React und React Native.',
@@ -101,6 +113,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'RevenueCat',
+    monochrome: false,
     description: {
       en: 'In-app subscriptions and purchases across iOS and Android.',
       de: 'In-App-Abos und -Käufe auf iOS und Android.',
@@ -110,6 +123,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Convex',
+    monochrome: false,
     description: {
       en: 'Reactive backend with database, functions and realtime sync.',
       de: 'Reaktives Backend mit Datenbank, Functions und Echtzeit-Sync.',
@@ -119,6 +133,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Clerk',
+    monochrome: true,
     description: {
       en: 'Authentication and user management, drop-in.',
       de: 'Authentifizierung und Nutzerverwaltung, fertig zum Einbauen.',
@@ -128,6 +143,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Better Auth',
+    monochrome: true,
     description: {
       en: 'Self-hosted TypeScript auth that lives in your own database.',
       de: 'Selbst gehostete TypeScript-Auth, die in deiner eigenen Datenbank lebt.',
@@ -137,6 +153,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'AI SDK',
+    monochrome: true,
     description: {
       en: "Vercel's toolkit for wiring language models into apps.",
       de: 'Das Toolkit von Vercel, um Sprachmodelle in Apps einzubinden.',
@@ -146,6 +163,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'ChatGPT',
+    monochrome: false,
     description: {
       en: "OpenAI's assistant. Daily tool for research and drafts.",
       de: 'Der Assistent von OpenAI. Tägliches Werkzeug für Recherche und Entwürfe.',
@@ -155,6 +173,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Claude',
+    monochrome: false,
     description: {
       en: "Anthropic's models and Claude Code, used for agentic coding.",
       de: 'Die Modelle von Anthropic und Claude Code, für agentisches Programmieren.',
@@ -164,6 +183,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Turborepo',
+    monochrome: false,
     description: {
       en: 'Monorepo build system with caching for app plus backend plus web.',
       de: 'Monorepo-Buildsystem mit Caching für App, Backend und Web.',
@@ -173,6 +193,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Git',
+    monochrome: false,
     description: {
       en: 'Version control. Everything ships through pull requests.',
       de: 'Versionskontrolle. Alles geht über Pull Requests raus.',
@@ -182,6 +203,7 @@ export const stack: StackItem[] = [
   },
   {
     name: 'Figma',
+    monochrome: false,
     description: {
       en: 'Design and prototyping before anything gets built.',
       de: 'Design und Prototyping, bevor etwas gebaut wird.',
