@@ -121,7 +121,13 @@ export function AnimatedTooltip({ items, className }: { items: AnimatedTooltipIt
                   <path d="M0 0h16v16H0z" fill="currentColor" />
                 </svg>
               ) : (
-                <Image alt="" className="size-4 object-contain" height={16} src={item.image} width={16} />
+                <Image
+                  alt=""
+                  className="size-4 object-contain [color-scheme:only_light]"
+                  height={16}
+                  src={item.image}
+                  width={16}
+                />
               )}
               <span className="sr-only">{item.name}</span>
             </a>
