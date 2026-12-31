@@ -6,6 +6,9 @@ const SITE = 'https://lucabecker.dev';
 
 const PAGES: { path: string; changeFrequency: 'monthly' | 'yearly'; priority: number }[] = [
   { path: '/', changeFrequency: 'monthly', priority: 1 },
+  { path: '/blog', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/blog/speed-read', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/speed-read', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/work/bv-q-club', changeFrequency: 'yearly', priority: 0.7 },
   { path: '/agent-notch', changeFrequency: 'monthly', priority: 0.8 },
 ];

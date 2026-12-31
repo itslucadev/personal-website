@@ -186,19 +186,30 @@ export function Rail() {
         <TextGenerateEffect enabled={introEnabled} words={dict.rail.oneLiner} />
       </p>
 
-      <a
-        className={cn(
-          'mt-6 inline-flex h-8 w-fit items-center gap-1.5 rounded-sm border border-border bg-background/80 px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground transition-colors hover:border-amber-600 hover:text-amber-600',
-          FOCUS,
-        )}
-        download={dict.rail.resumeFile}
-        href={`/${lang}/resume.pdf`}
-        hrefLang={lang}
-        type="application/pdf"
-      >
-        <Download aria-hidden className="size-3.5" />
-        {dict.rail.resume}
-      </a>
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <a
+          className={cn(
+            'inline-flex h-8 w-fit items-center gap-1.5 rounded-sm border border-border bg-background/80 px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground transition-colors hover:border-amber-600 hover:text-amber-600',
+            FOCUS,
+          )}
+          download={dict.rail.resumeFile}
+          href={`/${lang}/resume.pdf`}
+          hrefLang={lang}
+          type="application/pdf"
+        >
+          <Download aria-hidden className="size-3.5" />
+          {dict.rail.resume}
+        </a>
+        <Link
+          className={cn(
+            'inline-flex h-8 w-fit items-center rounded-sm border border-border bg-background/80 px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground transition-colors hover:border-amber-600 hover:text-amber-600',
+            FOCUS,
+          )}
+          href={`/${lang}/blog`}
+        >
+          Blog
+        </Link>
+      </div>
 
       <div className="mt-8">
         <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
