@@ -52,6 +52,8 @@ export const de: Dictionary = {
     },
     privateNote: 'Private Kundenarbeit, kein öffentlicher Link.',
     appStore: '{title} im App Store laden',
+    pauseVideo: 'Video anhalten',
+    playVideo: 'Video abspielen',
   },
   experience: {
     heading: 'Werdegang',

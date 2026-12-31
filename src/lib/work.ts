@@ -14,7 +14,14 @@ export interface WorkEntry {
   /** App Store product page; renders Apple's badge as the first action. */
   appStore?: string;
   dek: Localized;
-  image?: { src: string | Localized; alt: Localized; width: number; height: number };
+  image?: {
+    src: string | Localized;
+    alt: Localized;
+    width: number;
+    height: number;
+    /** Path of a silent loop that starts on `src`, without `-720.mp4`, `-1080.webm` and so on. */
+    video?: string | Localized;
+  };
   kind: WorkKind;
   /** Small mark shown before the title. */
   logo?: string;
@@ -30,10 +37,10 @@ export const projects: WorkEntry[] = [
     title: 'Gallium',
     kind: 'open-source',
     year: '2026',
-    stack: ['Swift', 'macOS'],
+    stack: ['Swift', 'SwiftUI', 'Metal'],
     dek: {
-      en: 'An open-source voice agent for macOS that listens, sees the screen, operates your apps and talks back.',
-      de: 'Ein Open-Source-Sprachagent für macOS, der zuhört, den Bildschirm sieht, Apps bedient und antwortet.',
+      en: "The open-source alternative to OpenAI's Skydive: a native Mac agent you talk to. It sees your screen, clicks and types for you, and asks before it sends, buys or deletes. In early development, built in public.",
+      de: 'Die Open-Source-Alternative zu OpenAIs Skydive: ein nativer Mac-Agent, mit dem du sprichst. Er sieht deinen Bildschirm, klickt und tippt für dich und fragt nach, bevor er etwas sendet, kauft oder löscht. In früher Entwicklung, öffentlich gebaut.',
     },
     logo: '/projects/logo-gallium.png',
     image: {
@@ -42,11 +49,12 @@ export const projects: WorkEntry[] = [
         de: '/projects/gallium-de.webp',
       },
       alt: {
-        en: 'Gallium: "Talk to your Mac" beside the glowing amber liquid orb mascot',
-        de: 'Gallium: „Sprich mit deinem Mac“ neben dem leuchtenden bernsteinfarbenen Liquid-Orb-Maskottchen',
+        en: 'Staged demo of Gallium: asked by voice, it moves a call in the calendar to Friday and asks before it sends the message',
+        de: 'Nachgestellte Demo von Gallium: Auf Zuruf verschiebt es ein Telefonat im Kalender auf Freitag und fragt nach, bevor es die Nachricht sendet',
       },
-      width: 1200,
-      height: 630,
+      width: 1920,
+      height: 1080,
+      video: { en: '/projects/gallium-en', de: '/projects/gallium-de' },
     },
     actions: [
       {
@@ -62,20 +70,21 @@ export const projects: WorkEntry[] = [
     title: 'Pool-Vision',
     kind: 'in-development',
     year: '2026',
-    stack: ['TypeScript', 'React', 'Computer Vision'],
+    stack: ['React', 'TypeScript', 'Python', 'ONNX'],
     dek: {
       en: 'Camera and projector billiard trainer. Detects balls and pockets on the table and projects drills directly onto the cloth.',
       de: 'Billard-Trainer mit Kamera und Beamer. Erkennt Kugeln und Taschen am Tisch und projiziert Übungen direkt auf das Tuch.',
     },
     logo: '/projects/logo-pool-vision.svg',
     image: {
-      src: '/projects/pool-vision.webp',
+      src: { en: '/projects/pool-vision-en.webp', de: '/projects/pool-vision-de.webp' },
       alt: {
-        en: 'Pool-Vision drill editor showing a blue billiard table with shot lines, ball tray and drill settings',
-        de: 'Drill-Editor von Pool-Vision mit blauem Billardtisch, Stoßlinien, Kugelleiste und Übungseinstellungen',
+        en: 'Pool-Vision drill on a blue table: the projected light marks the balls, the pocket and the landing zone, then shows the result',
+        de: 'Übung in Pool-Vision auf einem blauen Tisch: Das projizierte Licht markiert Kugeln, Tasche und Zielzone und zeigt danach das Ergebnis',
       },
-      width: 1600,
-      height: 1000,
+      width: 1920,
+      height: 1080,
+      video: { en: '/projects/pool-vision-en', de: '/projects/pool-vision-de' },
     },
     actions: [],
   },
@@ -84,7 +93,7 @@ export const projects: WorkEntry[] = [
     title: 'Billiard-Rank',
     kind: 'in-development',
     year: '2026',
-    stack: ['Next.js', 'TypeScript', 'Cloudflare'],
+    stack: ['Next.js', 'Hono', 'PostgreSQL'],
     dek: {
       en: 'Billiard tournament platform for clubs. Brackets, live table scoring on tablets and OBS stream overlays in one place.',
       de: 'Billard-Turnierplattform für Vereine. Turnierbäume, Live-Zählung auf Tablets am Tisch und OBS-Stream-Overlays an einem Ort.',
@@ -93,11 +102,12 @@ export const projects: WorkEntry[] = [
     image: {
       src: '/projects/billiard-rank.webp',
       alt: {
-        en: 'Billiard-Rank tournament overview showing a 9-ball club championship with four active tables and live scores',
-        de: 'Turnierübersicht von Billiard-Rank mit einer 9-Ball-Vereinsmeisterschaft, vier aktiven Tischen und Live-Spielständen',
+        en: 'Billiard-Rank: the stream overlay counts the semifinal live, and the winner moves on to the final in the bracket',
+        de: 'Billiard-Rank: Das Stream-Overlay zählt das Halbfinale live mit, die Siegerin rückt im Turnierbaum ins Finale vor',
       },
-      width: 1440,
-      height: 760,
+      width: 1920,
+      height: 1080,
+      video: '/projects/billiard-rank',
     },
     actions: [],
   },

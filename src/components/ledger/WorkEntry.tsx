@@ -4,12 +4,14 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { type Locale, localePath } from '@/i18n/config';
+import { type Locale, type Localized, localePath } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { useI18n } from '@/i18n/I18nProvider';
 import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import type { WorkEntry as WorkEntryModel, WorkKind } from '@/lib/work';
+
+import { WorkVideo } from './WorkVideo';
 
 const FOCUS =
   'rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2';
@@ -23,6 +25,11 @@ const KIND_CHIP: Record<WorkKind, string> = {
 };
 
 type Action = WorkEntryModel['actions'][number];
+
+/** Files are either shared by both languages or exist once per language. */
+function localized(value: string | Localized, lang: Locale) {
+  return typeof value === 'string' ? value : value[lang];
+}
 
 function anchorProps(action: Action) {
   return action.external ? { rel: 'noopener noreferrer', target: '_blank' } : {};
@@ -183,16 +190,17 @@ export function WorkEntry({ entry, priority = false }: { entry: WorkEntryModel; 
       <p className="mt-3 max-w-[48ch] font-serif text-[17px] italic text-muted-foreground">{entry.dek[lang]}</p>
 
       {entry.image ? (
-        <div className="mt-6 overflow-hidden rounded-[8px] border border-[#DCE2EA] bg-[#F3F5F8]">
+        <div className="relative mt-6 overflow-hidden rounded-[8px] border border-[#DCE2EA] bg-[#F3F5F8]">
           <Image
             alt={entry.image.alt[lang]}
             className="block h-auto w-full"
             height={entry.image.height}
             priority={priority}
             sizes="(min-width: 1024px) 700px, 100vw"
-            src={typeof entry.image.src === 'string' ? entry.image.src : entry.image.src[lang]}
+            src={localized(entry.image.src, lang)}
             width={entry.image.width}
           />
+          {entry.image.video ? <WorkVideo key={lang} src={localized(entry.image.video, lang)} /> : null}
         </div>
       ) : null}
 

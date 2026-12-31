@@ -55,6 +55,8 @@ export const en = {
     },
     privateNote: 'Private client work, no public link.',
     appStore: 'Download {title} on the App Store',
+    pauseVideo: 'Pause video',
+    playVideo: 'Play video',
   },
   experience: {
     heading: 'Experience',
