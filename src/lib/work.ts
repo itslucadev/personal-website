@@ -1,7 +1,6 @@
-import { agentNotchDownloadUrl, agentNotchRepoUrl } from '@/components/AgentNotchPage';
 import type { Localized } from '@/i18n/config';
 
-export type WorkKind = 'product' | 'client' | 'in-development' | 'private';
+export type WorkKind = 'product' | 'open-source' | 'client' | 'in-development' | 'private';
 
 export interface WorkEntry {
   actions: {
@@ -15,7 +14,7 @@ export interface WorkEntry {
   /** App Store product page; renders Apple's badge as the first action. */
   appStore?: string;
   dek: Localized;
-  image?: { src: string; alt: Localized; width: number; height: number };
+  image?: { src: string | Localized; alt: Localized; width: number; height: number };
   kind: WorkKind;
   /** Small mark shown before the title. */
   logo?: string;
@@ -27,33 +26,80 @@ export interface WorkEntry {
 
 export const projects: WorkEntry[] = [
   {
-    slug: 'agent-notch',
-    title: 'Agent Notch',
-    kind: 'product',
+    slug: 'gallium',
+    title: 'Gallium',
+    kind: 'open-source',
     year: '2026',
-    stack: ['Swift', 'AppKit', 'Sparkle'],
+    stack: ['Swift', 'macOS'],
     dek: {
-      en: 'A usage meter that lives where the notch already is. Claude, Cursor and Codex limits as rings, with reset times on hover.',
-      de: 'Ein Nutzungsmesser, der dort sitzt, wo die Notch ohnehin ist. Die Limits von Claude, Cursor und Codex als Ringe, mit Reset-Zeiten beim Hovern.',
+      en: 'An open-source voice agent for macOS that listens, sees the screen, operates your apps and talks back.',
+      de: 'Ein Open-Source-Sprachagent für macOS, der zuhört, den Bildschirm sieht, Apps bedient und antwortet.',
     },
+    logo: '/projects/logo-gallium.png',
     image: {
-      src: '/projects/agent-notch/desktop.webp',
+      src: {
+        en: '/projects/gallium-en.webp',
+        de: '/projects/gallium-de.webp',
+      },
       alt: {
-        en: 'Agent Notch on the right edge of a Mac desktop, showing Claude, Cursor and Codex usage rings at 0%, 52% and 1%',
-        de: 'Agent Notch am rechten Rand eines Mac-Desktops mit den Nutzungsringen von Claude, Cursor und Codex bei 0 %, 52 % und 1 %',
+        en: 'Gallium: "Talk to your Mac" beside the glowing amber liquid orb mascot',
+        de: 'Gallium: „Sprich mit deinem Mac“ neben dem leuchtenden bernsteinfarbenen Liquid-Orb-Maskottchen',
+      },
+      width: 1200,
+      height: 630,
+    },
+    actions: [
+      {
+        label: { en: 'View on GitHub', de: 'Auf GitHub ansehen' },
+        href: 'https://github.com/itslucadev/gallium',
+        primary: true,
+        external: true,
+      },
+    ],
+  },
+  {
+    slug: 'pool-vision',
+    title: 'Pool-Vision',
+    kind: 'in-development',
+    year: '2026',
+    stack: ['TypeScript', 'React', 'Computer Vision'],
+    dek: {
+      en: 'Camera and projector billiard trainer. Detects balls and pockets on the table and projects drills directly onto the cloth.',
+      de: 'Billard-Trainer mit Kamera und Beamer. Erkennt Kugeln und Taschen am Tisch und projiziert Übungen direkt auf das Tuch.',
+    },
+    logo: '/projects/logo-pool-vision.svg',
+    image: {
+      src: '/projects/pool-vision.webp',
+      alt: {
+        en: 'Pool-Vision drill editor showing a blue billiard table with shot lines, ball tray and drill settings',
+        de: 'Drill-Editor von Pool-Vision mit blauem Billardtisch, Stoßlinien, Kugelleiste und Übungseinstellungen',
       },
       width: 1600,
       height: 1000,
     },
-    actions: [
-      {
-        label: { en: 'Download for macOS', de: 'Für macOS laden' },
-        href: agentNotchDownloadUrl,
-        primary: true,
+    actions: [],
+  },
+  {
+    slug: 'billiard-rank',
+    title: 'Billiard-Rank',
+    kind: 'in-development',
+    year: '2026',
+    stack: ['Next.js', 'TypeScript', 'Cloudflare'],
+    dek: {
+      en: 'Billiard tournament platform for clubs. Brackets, live table scoring on tablets and OBS stream overlays in one place.',
+      de: 'Billard-Turnierplattform für Vereine. Turnierbäume, Live-Zählung auf Tablets am Tisch und OBS-Stream-Overlays an einem Ort.',
+    },
+    logo: '/projects/logo-billiard-rank.svg',
+    image: {
+      src: '/projects/billiard-rank.webp',
+      alt: {
+        en: 'Billiard-Rank tournament overview showing a 9-ball club championship with four active tables and live scores',
+        de: 'Turnierübersicht von Billiard-Rank mit einer 9-Ball-Vereinsmeisterschaft, vier aktiven Tischen und Live-Spielständen',
       },
-      { label: { en: 'About the app', de: 'Über die App' }, href: '/agent-notch' },
-      { label: { en: 'GitHub', de: 'GitHub' }, href: agentNotchRepoUrl, external: true },
-    ],
+      width: 1440,
+      height: 760,
+    },
+    actions: [],
   },
   {
     slug: 'minimafinance',

@@ -16,6 +16,7 @@ const FOCUS =
 
 const KIND_CHIP: Record<WorkKind, string> = {
   product: 'bg-[#DBEAFE] text-[#1E40AF]',
+  'open-source': 'bg-violet-100 text-violet-800',
   client: 'bg-[#DCFCE7] text-[#166534]',
   'in-development': 'bg-[#FEF3C7] text-[#92400E]',
   private: 'bg-[#EEF0F3] text-[#5F6B7A]',
@@ -189,7 +190,7 @@ export function WorkEntry({ entry, priority = false }: { entry: WorkEntryModel; 
             height={entry.image.height}
             priority={priority}
             sizes="(min-width: 1024px) 700px, 100vw"
-            src={entry.image.src}
+            src={typeof entry.image.src === 'string' ? entry.image.src : entry.image.src[lang]}
             width={entry.image.width}
           />
         </div>

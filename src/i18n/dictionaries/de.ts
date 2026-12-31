@@ -45,6 +45,7 @@ export const de: Dictionary = {
   work: {
     kinds: {
       product: 'Produkt',
+      'open-source': 'Open Source',
       client: 'Kunde',
       'in-development': 'In Entwicklung',
       private: 'Privat',
@@ -71,46 +72,7 @@ export const de: Dictionary = {
     home: 'Zur Startseite',
   },
   caseStudy: {
-    backToProjects: 'Zurück zu den Projekten',
     backToClientWork: 'Zurück zu den Kundenprojekten',
-  },
-  agentNotch: {
-    metaTitle: 'Agent Notch - LLM-Nutzung in der Notch deines Macs | Luca Becker',
-    metaDescription:
-      'Eine native macOS-Seiten-Notch, die deine Nutzungslimits von Claude, Cursor und Codex als Ringe zeigt, mit Reset-Zeiten und laufenden Sessions beim Hovern. Kostenlos, nutzt die Anmeldungen, die schon auf deinem Mac sind, und fragt nie nach einer eigenen.',
-    ogAlt: 'Agent Notch mit den Nutzungsringen von Claude, Cursor und Codex am Rand eines Mac-Displays',
-    tagline: 'LLM-Nutzung, in der Notch deines Macs',
-    requirement: 'macOS 26 oder neuer',
-    free: 'Kostenlos, ohne Konto',
-    description:
-      'Eine native Seiten-Notch, die zeigt, wie viel deiner Limits bei Claude, Cursor und Codex du schon verbraucht hast, damit du es vor dem Rate Limit merkst. Sie nutzt die Anmeldungen, die diese Tools schon auf deinem Mac speichern, und fragt nie nach einer eigenen.',
-    download: 'Für macOS laden',
-    github: 'Auf GitHub ansehen',
-    notarized: 'Von Apple notarisiert. Aktualisiert sich selbst.',
-    heroAlt:
-      'Agent Notch am rechten Rand eines Mac-Desktops: drei Nutzungsringe mit geöffnetem Claude-Tooltip, der die aktuelle Session, alle Modelle und Fable mit ihren Reset-Zeiten zeigt',
-    heroCaption:
-      'Auf einem Mac aufgenommen. Die Pille wird breiter, sobald der Mauszeiger näher kommt, dann zeigt jeder Ring seine Zeitfenster und Reset-Zeiten.',
-    features: {
-      rings: {
-        title: 'Drei Ringe, ein Blick',
-        body: 'Die Limits von Claude, Cursor und Codex als Ringe am Bildschirmrand. Grün, Gelb und Rot zeigen dir, wie knapp es wird, bevor eine Session hängen bleibt.',
-      },
-      hover: {
-        title: 'Hovern für das ganze Bild',
-        body: 'Jedes Zeitfenster mit seiner Reset-Zeit, dazu die Claude-Code-Sessions, die gerade laufen. Ein Klick auf einen Ring aktualisiert ihn.',
-      },
-      signIn: {
-        title: 'Keine eigene Anmeldung',
-        body: 'Nutzt die Zugangsdaten, die Claude Code, Cursor und Codex schon auf deinem Mac speichern. Wechselst du im Tool das Konto, zieht die Notch mit.',
-      },
-      position: {
-        title: 'Sitzt, wo du willst',
-        body: 'Rechter, linker, oberer oder unterer Rand. Lass sie offen, klapp sie zu einer Pille ein, die sich beim Hovern öffnet, oder blende sie ganz aus.',
-      },
-    },
-    note: 'Setzt voraus, dass Claude Code, Cursor oder Codex auf diesem Mac angemeldet ist. macOS fragt einmal, ob Agent Notch den Schlüsselbund-Eintrag von Claude Code lesen darf; mit „Immer erlauben“ bleibt es danach still. Nachgebaut nach',
-    credit: 'von Vinz, von dem die Idee stammt.',
   },
   bvq: {
     metaTitle: 'BV Q-Club e.V. - Kundenprojekt | Luca Becker',
