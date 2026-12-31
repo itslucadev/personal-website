@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/config';
 
-export interface BlogPost {
+interface BlogPost {
   slug: string;
   date: string;
   readingTime: Record<Locale, string>;
