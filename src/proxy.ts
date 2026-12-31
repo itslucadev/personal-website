@@ -38,6 +38,24 @@ function preferredLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = (request.headers.get('host') ?? '').toLowerCase();
+
+  if (host.startsWith('speedread.')) {
+    const first = pathname.split('/')[1] ?? '';
+    if (isLocale(first)) {
+      const rest = pathname.slice(first.length + 1);
+      if (rest.startsWith('/speed-read') || rest.startsWith('/blog')) {
+        return NextResponse.next();
+      }
+      const url = request.nextUrl.clone();
+      url.pathname = `/${first}/speed-read${rest === '/' ? '' : rest}`;
+      return NextResponse.rewrite(url);
+    }
+    const lang = preferredLocale(request);
+    const url = request.nextUrl.clone();
+    url.pathname = `/${lang}/speed-read${pathname === '/' ? '' : pathname}`;
+    return NextResponse.rewrite(url);
+  }
 
   if (pathname === '/lebenslauf.pdf') {
     return NextResponse.rewrite(new URL(RESUME_FILE.de, request.url));

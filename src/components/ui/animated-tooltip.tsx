@@ -15,6 +15,7 @@ export interface AnimatedTooltipItem {
   id: string;
   image: string;
   name: string;
+  monochrome: boolean;
 }
 
 /**
@@ -109,7 +110,25 @@ export function AnimatedTooltip({ items, className }: { items: AnimatedTooltipIt
               rel="noopener noreferrer"
               target="_blank"
             >
-              <Image alt="" className="size-4 object-contain" height={16} src={item.image} width={16} />
+              {item.monochrome ? (
+                <svg
+                  aria-hidden="true"
+                  className="size-4 text-foreground [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
+                  style={{ maskImage: `url("${item.image}")` }}
+                  viewBox="0 0 16 16"
+                >
+                  {/* SVG paint follows native browser darkening; CSS backgrounds do not. */}
+                  <path d="M0 0h16v16H0z" fill="currentColor" />
+                </svg>
+              ) : (
+                <Image
+                  alt=""
+                  className="size-4 object-contain [color-scheme:only_light]"
+                  height={16}
+                  src={item.image}
+                  width={16}
+                />
+              )}
               <span className="sr-only">{item.name}</span>
             </a>
           </li>
