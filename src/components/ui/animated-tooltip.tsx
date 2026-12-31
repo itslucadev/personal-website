@@ -111,11 +111,15 @@ export function AnimatedTooltip({ items, className }: { items: AnimatedTooltipIt
               target="_blank"
             >
               {item.monochrome ? (
-                <span
+                <svg
                   aria-hidden="true"
-                  className="size-4 bg-current text-foreground [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
+                  className="size-4 text-foreground [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
                   style={{ maskImage: `url("${item.image}")` }}
-                />
+                  viewBox="0 0 16 16"
+                >
+                  {/* SVG paint follows native browser darkening; CSS backgrounds do not. */}
+                  <path d="M0 0h16v16H0z" fill="currentColor" />
+                </svg>
               ) : (
                 <Image alt="" className="size-4 object-contain" height={16} src={item.image} width={16} />
               )}
