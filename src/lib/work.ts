@@ -74,7 +74,7 @@ export const projects: WorkEntry[] = [
       width: 1200,
       height: 630,
     },
-    appStore: 'https://apps.apple.com/app/minima-finance/id6504699094',
+    appStore: 'https://apps.apple.com/app/minimafinance/id6444333768',
     actions: [
       {
         label: { en: 'minimafinance.app', de: 'minimafinance.app' },
