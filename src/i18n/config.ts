@@ -16,7 +16,7 @@ export type Localized<T = string> = Record<Locale, T>;
 
 export const OG_LOCALE: Record<Locale, string> = { en: 'en_US', de: 'de_DE' };
 
-/** Prefixes an internal path with the locale: `/agent-notch` -> `/de/agent-notch`. */
+/** Prefixes an internal path with the locale: `/work/bv-q-club` -> `/de/work/bv-q-club`. */
 export function localePath(lang: Locale, path = '/') {
   return path === '/' ? `/${lang}` : `/${lang}${path}`;
 }

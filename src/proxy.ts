@@ -90,6 +90,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Everything except Next internals and files with an extension (public assets,
-  // icons, sitemap.xml, robots.txt, the Agent Notch zip), plus the resume URLs.
+  // icons, sitemap.xml, robots.txt), plus the resume URLs.
   matcher: ['/((?!_next/|.*\\..*).*)', '/resume.pdf', '/lebenslauf.pdf', '/:lang(en|de)/resume.pdf'],
 };

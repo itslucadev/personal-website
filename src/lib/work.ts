@@ -1,7 +1,6 @@
-import { agentNotchDownloadUrl, agentNotchRepoUrl } from '@/components/AgentNotchPage';
 import type { Localized } from '@/i18n/config';
 
-export type WorkKind = 'product' | 'client' | 'in-development' | 'private';
+export type WorkKind = 'product' | 'open-source' | 'client' | 'in-development' | 'private';
 
 export interface WorkEntry {
   actions: {
@@ -15,7 +14,14 @@ export interface WorkEntry {
   /** App Store product page; renders Apple's badge as the first action. */
   appStore?: string;
   dek: Localized;
-  image?: { src: string; alt: Localized; width: number; height: number };
+  image?: {
+    src: string | Localized;
+    alt: Localized;
+    width: number;
+    height: number;
+    /** Path of a silent loop that starts on `src`, without `-720.mp4`, `-1080.webm` and so on. */
+    video?: string | Localized;
+  };
   kind: WorkKind;
   /** Small mark shown before the title. */
   logo?: string;
@@ -27,33 +33,83 @@ export interface WorkEntry {
 
 export const projects: WorkEntry[] = [
   {
-    slug: 'agent-notch',
-    title: 'Agent Notch',
-    kind: 'product',
+    slug: 'gallium',
+    title: 'Gallium',
+    kind: 'open-source',
     year: '2026',
-    stack: ['Swift', 'AppKit', 'Sparkle'],
+    stack: ['Swift', 'SwiftUI', 'Metal'],
     dek: {
-      en: 'A usage meter that lives where the notch already is. Claude, Cursor and Codex limits as rings, with reset times on hover.',
-      de: 'Ein Nutzungsmesser, der dort sitzt, wo die Notch ohnehin ist. Die Limits von Claude, Cursor und Codex als Ringe, mit Reset-Zeiten beim Hovern.',
+      en: "The open-source alternative to OpenAI's Skydive: a native Mac agent you talk to. It sees your screen, clicks and types for you, and asks before it sends, buys or deletes. In early development, built in public.",
+      de: 'Die Open-Source-Alternative zu OpenAIs Skydive: ein nativer Mac-Agent, mit dem du sprichst. Er sieht deinen Bildschirm, klickt und tippt für dich und fragt nach, bevor er etwas sendet, kauft oder löscht. In früher Entwicklung, öffentlich gebaut.',
     },
+    logo: '/projects/logo-gallium.png',
     image: {
-      src: '/projects/agent-notch/desktop.webp',
-      alt: {
-        en: 'Agent Notch on the right edge of a Mac desktop, showing Claude, Cursor and Codex usage rings at 0%, 52% and 1%',
-        de: 'Agent Notch am rechten Rand eines Mac-Desktops mit den Nutzungsringen von Claude, Cursor und Codex bei 0 %, 52 % und 1 %',
+      src: {
+        en: '/projects/gallium-en.webp',
+        de: '/projects/gallium-de.webp',
       },
-      width: 1600,
-      height: 1000,
+      alt: {
+        en: 'Staged demo of Gallium: asked by voice, it moves a call in the calendar to Friday and asks before it sends the message',
+        de: 'Nachgestellte Demo von Gallium: Auf Zuruf verschiebt es ein Telefonat im Kalender auf Freitag und fragt nach, bevor es die Nachricht sendet',
+      },
+      width: 1920,
+      height: 1080,
+      video: { en: '/projects/gallium-en', de: '/projects/gallium-de' },
     },
     actions: [
       {
-        label: { en: 'Download for macOS', de: 'Für macOS laden' },
-        href: agentNotchDownloadUrl,
+        label: { en: 'View on GitHub', de: 'Auf GitHub ansehen' },
+        href: 'https://github.com/itslucadev/gallium',
         primary: true,
+        external: true,
       },
-      { label: { en: 'About the app', de: 'Über die App' }, href: '/agent-notch' },
-      { label: { en: 'GitHub', de: 'GitHub' }, href: agentNotchRepoUrl, external: true },
     ],
+  },
+  {
+    slug: 'pool-vision',
+    title: 'Pool-Vision',
+    kind: 'in-development',
+    year: '2026',
+    stack: ['React', 'TypeScript', 'Python', 'ONNX'],
+    dek: {
+      en: 'Camera and projector billiard trainer. Detects balls and pockets on the table and projects drills directly onto the cloth.',
+      de: 'Billard-Trainer mit Kamera und Beamer. Erkennt Kugeln und Taschen am Tisch und projiziert Übungen direkt auf das Tuch.',
+    },
+    logo: '/projects/logo-pool-vision.svg',
+    image: {
+      src: { en: '/projects/pool-vision-en.webp', de: '/projects/pool-vision-de.webp' },
+      alt: {
+        en: 'Pool-Vision drill on a blue table: the projected light marks the balls, the pocket and the landing zone, then shows the result',
+        de: 'Übung in Pool-Vision auf einem blauen Tisch: Das projizierte Licht markiert Kugeln, Tasche und Zielzone und zeigt danach das Ergebnis',
+      },
+      width: 1920,
+      height: 1080,
+      video: { en: '/projects/pool-vision-en', de: '/projects/pool-vision-de' },
+    },
+    actions: [],
+  },
+  {
+    slug: 'billiard-rank',
+    title: 'Billiard-Rank',
+    kind: 'in-development',
+    year: '2026',
+    stack: ['Next.js', 'Hono', 'PostgreSQL'],
+    dek: {
+      en: 'Billiard tournament platform for clubs. Brackets, live table scoring on tablets and OBS stream overlays in one place.',
+      de: 'Billard-Turnierplattform für Vereine. Turnierbäume, Live-Zählung auf Tablets am Tisch und OBS-Stream-Overlays an einem Ort.',
+    },
+    logo: '/projects/logo-billiard-rank.svg',
+    image: {
+      src: '/projects/billiard-rank.webp',
+      alt: {
+        en: 'Billiard-Rank: the stream overlay counts the semifinal live, and the winner moves on to the final in the bracket',
+        de: 'Billiard-Rank: Das Stream-Overlay zählt das Halbfinale live mit, die Siegerin rückt im Turnierbaum ins Finale vor',
+      },
+      width: 1920,
+      height: 1080,
+      video: '/projects/billiard-rank',
+    },
+    actions: [],
   },
   {
     slug: 'minimafinance',

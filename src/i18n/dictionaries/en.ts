@@ -48,12 +48,15 @@ export const en = {
   work: {
     kinds: {
       product: 'Product',
+      'open-source': 'Open source',
       client: 'Client',
       'in-development': 'In development',
       private: 'Private',
     },
     privateNote: 'Private client work, no public link.',
     appStore: 'Download {title} on the App Store',
+    pauseVideo: 'Pause video',
+    playVideo: 'Play video',
   },
   experience: {
     heading: 'Experience',
@@ -74,46 +77,7 @@ export const en = {
     home: 'Go home',
   },
   caseStudy: {
-    backToProjects: 'Back to projects',
     backToClientWork: 'Back to client work',
-  },
-  agentNotch: {
-    metaTitle: "Agent Notch - LLM usage in your Mac's notch | Luca Becker",
-    metaDescription:
-      'A native macOS side notch that shows your Claude, Cursor and Codex usage limits as rings, with reset times and live sessions on hover. Free, reads the sign-ins already on your Mac, never asks for its own.',
-    ogAlt: 'Agent Notch showing Claude, Cursor and Codex usage rings on the edge of a Mac display',
-    tagline: "LLM usage, in your Mac's notch",
-    requirement: 'macOS 26 or later',
-    free: 'Free, no account',
-    description:
-      'A native side notch that shows how much of your Claude, Cursor and Codex limits you have used, so you find out before the rate limit does. It reads the sign-ins those tools already keep on your Mac and never asks for one of its own.',
-    download: 'Download for macOS',
-    github: 'View on GitHub',
-    notarized: 'Notarized by Apple. Updates itself.',
-    heroAlt:
-      'Agent Notch on the right edge of a Mac desktop: three usage rings with the Claude tooltip open, showing the current session, all models and Fable with their reset times',
-    heroCaption:
-      'Recorded on a Mac. The pill widens as the pointer comes close, then each ring opens its windows and reset times.',
-    features: {
-      rings: {
-        title: 'Three rings, one glance',
-        body: 'Claude, Cursor and Codex limits as rings on the edge of your screen. Green, yellow and red tell you how close you are before a session stalls.',
-      },
-      hover: {
-        title: 'Hover for the full picture',
-        body: 'Every window with its reset time, plus the Claude Code sessions running right now. Click a ring to refresh it.',
-      },
-      signIn: {
-        title: 'Never signs in',
-        body: 'Reads the credentials Claude Code, Cursor and Codex already keep on your Mac. Switch accounts in the tool and the notch follows.',
-      },
-      position: {
-        title: 'Lives where you want it',
-        body: 'Right, left, top or bottom edge. Keep it open, collapse it to a pill that opens on hover, or hide it completely.',
-      },
-    },
-    note: "Requires Claude Code, Cursor or Codex to be signed in on this Mac. macOS will ask once whether Agent Notch may read Claude Code's keychain item; choose Always Allow and it stays quiet. Rebuilt from",
-    credit: 'by Vinz, whose idea this is.',
   },
   bvq: {
     metaTitle: 'BV Q-Club e.V. - Client Work | Luca Becker',

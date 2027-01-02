@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="20 300 1200 740" fill="none">
+  <title>billiardrank BR Logo mit 9-Ball</title>
+  <desc>Anthrazitfarbenes BR-Monogramm mit einer gelb-schwarz gestreiften Billardkugel und der Zahl 9. Alle Elemente sind Vektorpfade.</desc>
+  <g fill="#111318">
+    <path fill-rule="evenodd" d="M112 377H423C526 377 608 439 608 534C608 575 592 605 563 630C686 640 765 720 765 812C765 914 677 965 554 965H112C93 965 78 950 78 930V412C78 393 93 377 112 377ZM211 492V587H428C460 587 478 571 478 540C478 509 460 492 428 492H211ZM211 701V830H477C510 830 532 807 532 762C532 724 506 701 458 701H211ZM764 827A120 120 0 1 0 524 827A120 120 0 1 0 764 827Z"/>
+    <path d="M538 377H925C1038 377 1116 441 1116 550C1116 648 1052 714 937 728L1160 965H980L812 801V827C812 905 762 965 681 965H554C677 957 765 914 765 812C765 719 711 646 628 615H901C943 615 968 594 968 554C968 514 943 492 901 492H630C617 441 586 403 538 377Z"/>
+  </g>
+  <g>
+    <circle cx="644" cy="827" r="96" fill="#292930"/>
+    <path d="M568.27 768H719.73A96 96 0 0 1 719.73 886H568.27A96 96 0 0 1 568.27 768Z" fill="#f8b900"/>
+    <circle cx="644" cy="827" r="39" fill="#f7f6e8" stroke="#cc9c28" stroke-width="2"/>
+    <circle cx="644" cy="827" r="34" stroke="#23242a" stroke-width="4" stroke-dasharray="68 14 33 14 35 50" transform="rotate(-160 644 827)"/>
+    <path fill="#101318" fill-rule="evenodd" d="M646 800C633 800 627 809 627 820C627 830 633 838 643 838C645 838 647 838 649 837C645 844 639 848 632 852L640 859C655 850 666 836 666 820C666 808 658 800 646 800ZM646 809C652 809 655 814 655 820C655 826 651 830 646 830C641 830 637 826 637 820C637 814 640 809 646 809Z"/>
+    <path d="M629 864Q644 871 659 864" stroke="#101318" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="644" cy="827" r="95" stroke="#111318" stroke-opacity=".22" stroke-width="2"/>
+  </g>
+</svg>
